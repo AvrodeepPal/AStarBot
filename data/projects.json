@@ -3,19 +3,28 @@
     "source": "projects",
     "description": "Personal and academic projects with methods, honest results and repo links.",
     "owner": "Avrodeep Pal",
-    "last_updated": "2026-09-21",
-    "version": 4,
-    "note": "GenAIus work is in experience.json, not here."
+    "last_updated": "2026-11-08",
+    "version": 5,
+    "note": "GenAIus detail is in experience.json. proj-genaius-pointer only summarises it so project questions can find it."
   },
   "entries": [
     {
       "id": "proj-overview",
       "title": "Projects overview",
-      "text": "My public work falls into groups. Applied ML on messy tabular data: credit risk scoring and transaction fraud detection. NLP research: my MCA thesis on cross-lingual Bengali idiom matching. First-principles learning repos: GPT-2 from scratch, and a reasoning and RL paper library. Tools I needed: an AI recruitment outreach app, and this portfolio with its RAG chatbot. Plus older bachelor's work. Everything is at github.com/AvrodeepPal — ask about any one and I'll go deeper.",
+      "text": "My public work falls into groups. Applied ML on messy tabular data: credit risk scoring and transaction fraud detection. NLP research: my MCA thesis on cross-lingual Bengali idiom matching. First-principles learning repos: GPT-2 from scratch, and a reasoning and RL paper library. Tools I needed: an AI recruitment outreach app, and this portfolio with its RAG chatbot. Plus older bachelor's work. Everything is at github.com/AvrodeepPal, and my larger professional work, like LLM serving and multi-GPU model bring-up, sits under my GenAIus experience. Ask about any one and I'll go deeper.",
       "links": ["https://github.com/AvrodeepPal"],
       "tags": ["projects","portfolio","what have you built","github","repos","overview","work samples","side projects","list of projects"],
       "aliases": ["what projects has he built","his projects","show me his work"],
       "priority": 5
+    },
+    {
+      "id": "proj-genaius-pointer",
+      "title": "Major engineering work at GenAIus",
+      "text": "My biggest technical work is professional rather than on GitHub. At GenAIus I benchmarked LLM serving and migrated it to vLLM for about 17x throughput on staging, brought up DeepSeek V4 Flash across multiple GPUs with a 92.5 out of 93 acceptance score, cut memory on large uploads by 470x, sped up image-to-video generation by about 3.5x, audited core subsystems for security and reliability, and built a skin lesion ensemble that beat a fine-tuned foundation model. Ask about any of these and I'll go into how it was done.",
+      "links": [],
+      "tags": ["projects","professional projects","genaius","vllm","deepseek","llm serving","benchmark","audit","performance","best projects","major projects"],
+      "aliases": ["what is his best project","his biggest project","what large projects has he worked on","his most impressive work"],
+      "priority": 4
     },
     {
       "id": "proj-credit-risk",
@@ -38,7 +47,7 @@
     {
       "id": "proj-bengali-idioms",
       "title": "Cross-Lingual Bengali Idiom Matching (MCA thesis)",
-      "text": "My MCA thesis with Ankana Saha and Shahmeer Mondal under Prof. Diganta Saha. Can multilingual embedding models match equivalent idioms across Bengali, English and Hindi with no translation step? We built a triplet dataset of 9,061 Bengali-English and 4,096 Bengali-Hindi pairs and compared mSBERT, LaBSE, BanglaBERT and XLM-RoBERTa on similarity, retrieval and clustering. Honest answer: none of them can do it. Best precision@1 was LaBSE at 0.0055. The finding I'm proud of is diagnosing embedding collapse in XLM-R — a near-perfect 0.993 mean cosine with 0.003 standard deviation, so the score was an artifact, not a result.",
+      "text": "My MCA thesis with Ankana Saha and Shahmeer Mondal under Prof. Diganta Saha. Can multilingual embedding models match equivalent idioms across Bengali, English and Hindi with no translation step? We built a triplet dataset of 9,061 Bengali-English and 4,096 Bengali-Hindi pairs and compared mSBERT, LaBSE, BanglaBERT and XLM-RoBERTa on similarity, retrieval and clustering; my component integrated BanglaBERT and XLM-R. Honest answer: none of them can do it. Best precision@1 was LaBSE at 0.0055. The finding I'm proud of is diagnosing embedding collapse in XLM-R — a near-perfect 0.993 mean cosine with 0.003 standard deviation, so the score was an artifact, not a result.",
       "links": ["https://github.com/AvrodeepPal/Cross-Lingual-Bengali-Idiom-Matching-Using-Multilingual-Sentence-Embeddings-Without-Translation"],
       "tags": ["thesis","mca thesis","research","nlp","bengali","bangla","hindi","idioms","figurative language","cross-lingual","multilingual","sentence embeddings","labse","msbert","banglabert","xlm-r","embedding collapse","retrieval","mrr","clustering","evaluation","negative result","jadavpur","project"],
       "aliases": ["his thesis","mca thesis","bengali idiom project","research project"],
@@ -47,12 +56,12 @@
     {
       "id": "proj-reasoning-sandbox",
       "title": "Reasoning under constrained GPUs (current research)",
-      "text": "My current side project, on free Kaggle dual-T4 GPUs. The question: does RL post-training make test-time search less useful? If GRPO sharpens what a model could already find rather than teaching new solutions, then best-of-N and step-level MCTS should buy less on top of an RL-tuned model than the base one. That's a compute-allocation question with a real answer — for a fixed budget, train or sample? Measured on procedurally generated puzzles so the task is contamination-free, reporting full pass@k curves rather than single accuracy numbers.",
+      "text": "My current side project, on free Kaggle dual-T4 GPUs, still at an early stage. The question: does RL post-training make test-time search less useful? If GRPO sharpens what a model could already find rather than teaching new solutions, then best-of-N and step-level MCTS should buy less on top of an RL-tuned model than the base one. That's a compute-allocation question with a real answer — for a fixed budget, train or sample? The design uses procedurally generated puzzles with a safe verifier so the task is contamination-free, and full pass@k curves with confidence intervals rather than single accuracy numbers. There are no results to report yet.",
       "links": ["https://github.com/AvrodeepPal/ReasoningPractice"],
       "tags": ["research","side project","reasoning","grpo","rl","test time compute","search","mcts","best of n","pass@k","benchmarking","kaggle","t4","dual gpu","small models","current project","in progress"],
       "aliases": ["his current research","reasoning project","what is he researching"],
       "priority": 5,
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-11-08"
     },
     {
       "id": "proj-llms-practice",
@@ -84,7 +93,7 @@
     {
       "id": "proj-astarbot",
       "title": "AStarBot — this portfolio and chatbot",
-      "text": "The site you're on. React and Tailwind frontend, FastAPI backend, and this chat runs on a RAG pipeline — my background is chunked into a vector store, your question retrieves the relevant pieces, and a model answers from those rather than from its own guesses. Built so that when I don't have something on file it says so instead of inventing an answer, which is harder to get right than it sounds.",
+      "text": "The site you're on. React and Tailwind frontend, FastAPI backend, and this chat runs on a RAG pipeline — my background is written as a knowledge base in a vector store, your question retrieves the relevant pieces, and a model answers from those rather than from its own guesses. Layered guards screen for prompt injection, and a suite of 168 automated tests backs it. When I measured retrieval scores, on-topic and off-topic questions overlapped, so instead of trusting a similarity cutoff I relied on grounding rules. When I don't have something on file it says so instead of inventing an answer, which is harder to get right than it sounds.",
       "links": ["https://avrodeeppal-portfolio.vercel.app", "https://github.com/AvrodeepPal"],
       "tags": ["astarbot","portfolio","chatbot","this chatbot","how were you built","how does this work","rag","vector database","pinecone","embeddings","fastapi","react","tailwind","full stack","project"],
       "aliases": ["how was this chatbot built","what powers this bot","how does this site work"],

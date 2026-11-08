@@ -77,13 +77,14 @@ AStarBot/
 │   ├── api.py                  FastAPI app: /chat, /chat/stream, /summarize, /health, /version
 │   ├── streamlit_app.py        Beta UI: HTTP client with streaming, warm-up, /summarize
 │   ├── cli.py                  Terminal client running the engine in-process
+│   ├── ratelimit.py            Per-IP sliding-window rate limit for paid endpoints
 │   └── session.py              trim_window(): the client memory policy, shared by all clients
 ├── scripts/
 │   ├── embed.py                Rebuild the Pinecone namespace from data/*.json (--dry-run)
 │   ├── calibrate.py            On-topic vs off-topic score distributions (offline)
 │   └── check_embedder.py       Cloudflare vs local BGE cosine parity check
 ├── data/                       Knowledge base: self, academics, experience, projects,
-│                               studies, personality, faq (*.json, about 99 entries)
+│                               studies, personality, faq (*.json, about 120 entries)
 ├── tests/                      14 test modules plus conftest.py (all offline)
 ├── .devcontainer/              Codespaces / VS Code container definition
 ├── Dockerfile                  Multi-stage build: slim (default) or local-embed
@@ -92,6 +93,7 @@ AStarBot/
 ├── pyproject.toml              Package metadata, extras, ruff and pytest config
 ├── requirements.txt            `-e .[ui]` shim for Streamlit Cloud
 ├── .env.example                Annotated template for every setting
+├── astarbot.png                Streamlit client preview screenshot (Figure 1)
 └── APPENDIX.md                 This file
 ```
 
@@ -152,6 +154,7 @@ All settings live in `rag/config.py` as one `pydantic-settings` class. Values co
 | Memory | `ENABLE_SUMMARY=true`, `SUMMARY_TRIGGER_AFTER=10`, `RECENT_TURNS_IN_PROMPT=2`, `SUMMARY_MAX_LINES=5`, `MAX_RECENT_MESSAGES=12`, `MESSAGES_AFTER_SUMMARY=4` |
 | Guardrails | `MAX_QUESTION_CHARS=500`, `MAX_MESSAGE_CHARS=2000`, `MAX_SUMMARY_CHARS=2000`, `MAX_MESSAGES_SENT=20`, `MAX_ANSWER_CHARS=2000`, `ENABLE_PROMPT_GUARD_LLM=true` |
 | API | `ENABLE_STREAMING_ENDPOINT=true`, `WORKER_MAX_REQUESTS=500`, `FRONTEND_ORIGIN` (comma-separated, or `*`) |
+| Rate limit | `RATE_LIMIT_REQUESTS=10`, `RATE_LIMIT_WINDOW_SECONDS=60` (per-IP sliding window) |
 | Runtime | `HOST=0.0.0.0`, `PORT=8000`, `LOG_LEVEL=INFO`, `DEBUG=false` |
 | Streamlit only | `ASTARBOT_API_URL` (read by `streamlit_app.py`, not by `Settings`) |
 
@@ -208,7 +211,7 @@ class ChatResponse(BaseModel):
 | `GET` | `/health` | n/a | `{"status": "ok"}` |
 | `GET` | `/version` | n/a | Versions, models, `embedding_backend`, `top_k`, `retrieval_cache_size`, `streaming_enabled`, `initial_message`, `client_window{…}` |
 
-Schema violations return **422** before the request reaches the engine. Every response carries `X-Request-Id`: the incoming header if the client sent one, otherwise an 8-character hex id. The same id appears on the engine's log lines.
+Schema violations return **422** before the request reaches the engine. Paid routes (`/chat`, `/chat/stream`, `/summarize`) enforce per-IP sliding-window rate limits and return **429** (`RATE_LIMIT_DETAIL`) when exceeded. Every response carries `X-Request-Id`: the incoming header if the client sent one, otherwise an 8-character hex id. The same id appears on the engine's log lines.
 
 ### Examples
 
@@ -401,7 +404,7 @@ def _make_llm(model, temperature, max_tokens, reasoning) -> ChatGroq:
 
 ## 7. Test suite
 
-The suite has **163 tests in 14 modules**, takes under a second, and needs no network. `tests/conftest.py` sets the environment *before* any `rag.*` import, because `Settings()` is built at import time:
+The suite has **168 tests in 14 modules**, takes under a second, and needs no network. `tests/conftest.py` sets the environment *before* any `rag.*` import, because `Settings()` is built at import time:
 
 ```python
 os.environ.setdefault("PINECONE_API_KEY", "test-pinecone-key")

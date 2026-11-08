@@ -3,8 +3,8 @@
     "source": "studies",
     "description": "Technical skills, stack, tooling, research reading, coursework and certifications.",
     "owner": "Avrodeep Pal",
-    "last_updated": "2026-09-21",
-    "version": 3
+    "last_updated": "2026-11-08",
+    "version": 4
   },
   "entries": [
     {
@@ -28,36 +28,63 @@
     {
       "id": "skills-ml-dl",
       "title": "Machine learning and deep learning",
-      "text": "PyTorch primarily, with TensorFlow from earlier work. Day to day: HuggingFace Transformers, timm for vision backbones, sentence-transformers for embeddings, Albumentations, scikit-learn. Techniques I've shipped rather than just read: transfer learning, stacking and weighted-voting ensembles, XGBoost, LightGBM and CatBoost, SMOTE-Tomek and class weights for imbalance, SHAP, mixed-precision training, and distributed training with torchrun DDP.",
+      "text": "PyTorch primarily, with TensorFlow from earlier work. Day to day: HuggingFace Transformers, diffusers, timm for vision backbones, sentence-transformers for embeddings, Albumentations, scikit-learn. Techniques I've shipped rather than just read: transfer learning, stacking and weighted-voting ensembles, XGBoost, LightGBM and CatBoost, SMOTE-Tomek and class weights for imbalance, SHAP, mixed-precision and FP8 inference, torch.compile, and distributed training with torchrun DDP.",
       "links": [],
-      "tags": ["machine learning","deep learning","pytorch","tensorflow","transformers","huggingface","timm","sentence-transformers","scikit-learn","xgboost","lightgbm","catboost","ensemble","stacking","smote","shap","ddp","distributed training","mixed precision","skills"],
+      "tags": ["machine learning","deep learning","pytorch","tensorflow","transformers","huggingface","diffusers","timm","sentence-transformers","scikit-learn","xgboost","lightgbm","catboost","ensemble","stacking","smote","shap","ddp","distributed training","mixed precision","fp8","torch.compile","skills"],
       "aliases": ["his ml skills","what ml does he know","deep learning experience"],
       "priority": 4
     },
     {
       "id": "skills-backend-infra",
       "title": "Backend and infrastructure",
-      "text": "FastAPI for services, Docker for packaging, Nginx as reverse proxy, PostgreSQL and Redis, SQLAlchemy with Alembic, AWS and S3. I've built Dockerized microservices with role-based access control, layered request pipelines with middleware validation, streaming upload and download paths, SSE and WebSocket streaming, and vector database backends. The part I enjoy most is boundary design — deciding what each service is allowed to know and do, because that's where both security and maintainability get decided.",
+      "text": "FastAPI for services, Docker for packaging, Nginx as reverse proxy, PostgreSQL and Redis, SQLAlchemy with Alembic, AWS and S3, plus Bash and SSH automation for deployment, jemalloc to keep memory flat on small instances, and WireGuard and coturn on the networking side. I've worked on Dockerized microservices with role-based access control, layered request pipelines, streaming upload and download paths, SSE and WebSocket streaming, vector database backends, and deployment tooling tested offline against recorded remote calls. The part I enjoy most is boundary design — deciding what each service is allowed to know and do, because that's where both security and maintainability get decided.",
       "links": [],
-      "tags": ["backend","infrastructure","fastapi","docker","microservices","nginx","postgresql","redis","sqlalchemy","alembic","aws","s3","rbac","middleware","api","sse","websocket","streaming","vectordb","architecture","system design","skills"],
-      "aliases": ["his backend skills","infrastructure experience","what backend does he know"],
+      "tags": ["backend","infrastructure","devops","fastapi","docker","microservices","nginx","postgresql","redis","sqlalchemy","alembic","aws","s3","bash","ssh","jemalloc","wireguard","coturn","rbac","middleware","api","sse","websocket","streaming","vectordb","architecture","system design","skills"],
+      "aliases": ["his backend skills","infrastructure experience","what backend does he know","does he know devops","what infrastructure tools does he use"],
       "priority": 4
+    },
+    {
+      "id": "skills-realtime",
+      "title": "Real-time and networking",
+      "text": "WebRTC, including ICE, STUN, TURN, DTLS and data channels, with aiortc on the Python side and backpressure handling in the browser. coturn for TURN relays with short-lived credentials, and WireGuard for private networking. I came to this through auditing a streaming migration and root-causing a reachability problem, so my strength is diagnosing why a connection fails rather than just wiring one up.",
+      "links": [],
+      "tags": ["webrtc","ice","stun","turn","dtls","data channels","aiortc","coturn","wireguard","networking","real time","backpressure","skills"],
+      "aliases": ["does he know webrtc","does he know wireguard","real time streaming skills","his networking skills"],
+      "priority": 3
     },
     {
       "id": "skills-llm-rag",
       "title": "LLM, RAG and agent work",
-      "text": "Most of what I do professionally. RAG pipelines end to end: document parsing across PDF, DOCX, XLSX, CSV and Markdown, token-aware chunking against each model's real context limit, model-specific query and passage prefixes, embedding generation, HNSW indexing with cosine similarity, incremental reindexing. Prompt engineering for structured output and defensive parsing for when the model ignores it. Agent workflows as composable nodes, plus multimodal integration — vision, ASR, TTS, video generation.",
+      "text": "Most of what I do professionally. RAG pipelines end to end: document parsing across PDF, DOCX, XLSX, CSV and Markdown, token-aware chunking against each model's real context limit, model-specific query and passage prefixes, embedding generation, HNSW indexing with cosine similarity, incremental reindexing. Prompt engineering for structured output and defensive parsing for when the model ignores it. Agent workflows as composable nodes with typed plan validation, multimodal integration across vision, ASR, TTS and video generation, and the serving layer underneath it all.",
       "links": [],
-      "tags": ["llm","rag","retrieval augmented generation","embeddings","chunking","vector search","hnsw","semantic search","prompt engineering","structured output","agents","workflows","multimodal","vision","asr","tts","video generation","pinecone","skills"],
+      "tags": ["llm","rag","retrieval augmented generation","embeddings","chunking","vector search","hnsw","semantic search","prompt engineering","structured output","agents","workflows","multimodal","vision","asr","tts","video generation","pinecone","vllm","skills"],
       "aliases": ["his llm experience","rag skills","does he know rag"],
       "priority": 5
     },
     {
+      "id": "skills-llm-serving",
+      "title": "LLM serving and GPU systems",
+      "text": "The layer I've gone deepest on recently. Serving with vLLM, including continuous batching, prefix caching and KV-cache capacity planning; Tensor Parallelism and Expert Parallelism for mixture-of-experts models such as DeepSeek V4 Flash; OpenAI-compatible APIs and SSE streaming; reasoning and thinking controls; Ollama and Hugging Face generate as comparison points. On the GPU side: CUDA multi-GPU work, NCCL, NUMA-aware placement, VRAM budgeting, GPU telemetry, and thermal and power diagnostics. I've used these on real staging systems, with benchmarks and acceptance suites behind them.",
+      "links": [],
+      "tags": ["vllm","llm serving","model serving","inference","tensor parallelism","expert parallelism","moe","mixture of experts","deepseek","deepseek v4 flash","nccl","numa","cuda","multi gpu","vram","kv cache","continuous batching","prefix caching","ollama","sse","skills"],
+      "aliases": ["does he know vllm","does he have llm serving skills","what gpu skills does he have","has he worked with tensor parallelism","does he know nccl","his inference stack"],
+      "priority": 5
+    },
+    {
+      "id": "skills-benchmarking-eval",
+      "title": "Benchmarking and evaluation",
+      "text": "Controlled benchmark design with forced-length workloads and cache controls, so engines are compared on identical work. Load testing with open-loop arrivals, soak runs and failure injection. Long-context testing with needle-in-haystack recall, multi-phase acceptance suites, and pass@k with bootstrap confidence intervals for research work. I separate clean figures from flattering ones, state the conditions each number holds under, and correct my own results when I find a measurement problem.",
+      "links": [],
+      "tags": ["benchmarking","evaluation","load testing","soak testing","failure injection","acceptance testing","needle in haystack","pass@k","bootstrap","methodology","telemetry","skills"],
+      "aliases": ["how does he evaluate models","does he know load testing","his benchmarking skills","how does he test llm systems"],
+      "priority": 4
+    },
+    {
       "id": "skills-security",
       "title": "Security and static analysis",
-      "text": "Security runs through my work rather than sitting beside it. Professionally I built an OWASP vulnerability detection engine combining static analysis with LLM semantic understanding, and did security hardening on a production Python backend — input validation, path handling, access control boundaries, regression suites. On my own time I wrote a technical deep dive on the OWASP Top 10 for LLM Applications covering prompt injection, insecure output handling and supply-chain risk.",
+      "text": "Security runs through my work rather than sitting beside it. Professionally I built an OWASP vulnerability detection engine combining static analysis with LLM semantic understanding, audited a Python platform of about 114,000 lines, and worked on hardening it — input validation, path handling, access control boundaries, secret handling, regression suites. On my own time I wrote a technical deep dive on the OWASP Top 10 for LLM Applications covering prompt injection, insecure output handling and supply-chain risk.",
       "links": ["https://github.com/AvrodeepPal/PythonPractice"],
-      "tags": ["security","cybersecurity","infosec","owasp","owasp llm","vulnerability detection","static analysis","sast","prompt injection","llm security","secure coding","hardening","skills"],
+      "tags": ["security","cybersecurity","infosec","owasp","owasp llm","vulnerability detection","static analysis","sast","prompt injection","llm security","secure coding","hardening","secret handling","code audit","skills"],
       "aliases": ["his security experience","does he know cybersecurity","owasp"],
       "priority": 4
     },
@@ -69,7 +96,7 @@
       "tags": ["tools","toolkit","setup","linux","antigravity","gemini","claude code","deepseek","ai tools","git","github","docker","workflow","development environment"],
       "aliases": ["what tools does he use","his setup","what ai tools does he use","dev environment"],
       "priority": 3,
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-11-08"
     },
     {
       "id": "res-reasoning-foundations",

@@ -1,20 +1,20 @@
 {
   "meta": {
     "source": "experience",
-    "description": "Professional experience at GenAIus Technology: roles, work areas and measured outcomes.",
+    "description": "Professional experience at GenAIus Technology: roles, major campaigns, capabilities and measured outcomes.",
     "owner": "Avrodeep Pal",
-    "last_updated": "2026-09-21",
-    "version": 2,
-    "note": "Written at skill-and-outcome level. Internal architecture, route names, specific vulnerability details and client specifics are deliberately excluded."
+    "last_updated": "2026-11-08",
+    "version": 3,
+    "note": "Written at campaign, skill and outcome level. Hardware specs, GPU and server counts, access methods, internal architecture, route and file names, vulnerability details, client specifics and month-by-month timelines are deliberately excluded. Status wording follows the evidence report: staging results say staging, audits are described as audits."
   },
   "entries": [
     {
       "id": "exp-overview",
       "title": "Professional experience",
-      "text": "I'm a Software Development Engineer at GenAIus Technology, a startup building an AI operating system. I joined as a Python Developer Intern in January 2026 and converted to full-time in July 2026 through a pre-placement offer. I work remotely. My work spans backend infrastructure and security hardening, AI/ML integration including RAG and multimodal model serving, and the node-based workflow platform users build on.",
+      "text": "I'm a Software Development Engineer at GenAIus Technology, a startup building an AI operating system. I joined as a Python Developer Intern in January 2026 and converted to full-time in July 2026 through a pre-placement offer, working remotely throughout. My work grew from building workflows and backend features into taking ownership of the infrastructure underneath them: LLM serving and GPU capacity, deployment tooling, security and reliability audits, multimodal model integration, and the node-based platform users build on.",
       "links": [],
-      "tags": ["experience","work experience","professional","career","job","current job","sde","software engineer","genaius","startup","remote","internship","ppo","overview"],
-      "aliases": ["where does he work","his job","work experience","current role"],
+      "tags": ["experience","work experience","professional","career","job","current job","sde","software engineer","genaius","startup","remote","internship","ppo","overview","llm serving","infrastructure"],
+      "aliases": ["where does he work","his job","work experience","current role","what did he do at genaius","tell me about his experience"],
       "priority": 5
     },
     {
@@ -29,52 +29,178 @@
     {
       "id": "exp-role-sde",
       "title": "SDE at GenAIus (Jul 2026 – present)",
-      "text": "Full-time since July 2026, converted from my internship. My remit is backend infrastructure on a large production Python system: security hardening, performance work, model integration and platform features. Recently: overhauled the file transfer pipeline, ran a hardware benchmarking framework across 15+ models and three platforms, set up vision, ASR, TTS and video-generation models on server GPUs, and led the migration from bespoke nodes to a reusable generic node system.",
+      "text": "Full-time since July 2026, converted from my internship. The role widened quickly from workflows and features to infrastructure on a large production Python system: moving LLM serving to vLLM, bringing up large multi-GPU models, benchmarking capacity, modernising deployment tooling and auditing distributed subsystems. Alongside that I own the alpha testers' regression suite, which runs after every frontend or backend push, write the platform's public workflow documentation, and write reports for leadership with methods, caveats and ranked recommendations.",
       "links": [],
-      "tags": ["sde","software development engineer","full time","genaius","current role","2026","backend","infrastructure","python","production","responsibilities","what do you do"],
-      "aliases": ["what does he do at work","his responsibilities","day job"],
+      "tags": ["sde","software development engineer","full time","genaius","current role","2026","backend","infrastructure","python","production","responsibilities","what do you do","llm serving","vllm","regression suite","documentation","ownership"],
+      "aliases": ["what does he do at work","his responsibilities","day job","what does he own at genaius","what is his role at genaius"],
       "priority": 5
+    },
+    {
+      "id": "exp-impact",
+      "title": "My biggest achievements and results",
+      "text": "The numbers I'd point to from my work at GenAIus. LLM serving: about 17x throughput with vLLM, with 100 mixed requests going from 213 seconds to 12.6. DeepSeek V4 Flash: 92.5 out of 93 on a 10-phase acceptance suite, with 48 of 48 long-context recall trials correct. File uploads: gateway memory on a 300MB upload cut from 1,225MB to 2.6MB, a 470x reduction. Image-to-video generation: 398.7 seconds down to about 115, roughly 3.5x. Skin lesion classification: 84.04% accuracy, ahead of a fine-tuned foundation model. The serving and DeepSeek figures were measured on staging, and I can walk through the test conditions behind each one.",
+      "links": [],
+      "tags": ["impact","results","achievements","metrics","numbers","accomplishments","17x","470x","92.5/93","3.5x","84%","genaius","experience","highlights"],
+      "aliases": ["what are his biggest achievements","what results has he delivered","what impact has he had","his best work","what is he most proud of at work"],
+      "priority": 5
+    },
+    {
+      "id": "exp-scope-growth",
+      "title": "How my scope grew at GenAIus",
+      "text": "I started out building workflows, a RAG backend and a vulnerability checker. As an SDE, each piece of work led to the next. Measuring how much load a GPU could really take meant designing a capacity benchmark. It showed the serving software was the bottleneck, so its first recommendation became a migration to vLLM. That groundwork led to bringing up a large multi-GPU model, which meant extending the platform and building an acceptance suite for it. In the same stretch I moved into deployment tooling and audits of distributed subsystems, reading the code end to end and measuring what it actually did.",
+      "links": [],
+      "tags": ["growth","adaptability","career progression","ownership","learning","scope","responsibility","infrastructure","llm serving","genaius","experience"],
+      "aliases": ["how has his role grown","is he adaptable","how quickly does he learn","how did he move into infrastructure","has he taken on bigger responsibilities"],
+      "priority": 4
+    },
+    {
+      "id": "exp-llm-benchmark",
+      "title": "LLM serving and GPU capacity benchmark",
+      "text": "I designed and ran a controlled benchmark to answer a practical question: how many LLM requests can one GPU really serve through the actual platform path? It compared seven serving setups on identical workloads, with forced answer lengths and cache controls so no engine got a flattering result. The finding: the serving software was the bottleneck, not the GPU. vLLM finished 100 mixed requests in 12.6 seconds against 213 for the existing server, about 17x throughput, holding above 16x across repeat runs. Worst time to first token fell from 213 seconds to 5.2. Static batching, the cheap alternative, peaked at 1.44x. The work also surfaced 8 platform bugs, all fixed, one of which took answer fidelity from 0.285 to 1.0, and ended in 13 ranked recommendations. Measured on staging.",
+      "links": [],
+      "tags": ["benchmark","benchmarking","llm serving","gpu capacity","capacity planning","vllm","ollama","continuous batching","static batching","throughput","latency","time to first token","17x","performance","methodology","platform bugs","genaius","experience"],
+      "aliases": ["how did he improve llm serving","what was the 17x result","what was the result of the llm benchmark","how did he benchmark llm serving","how many bugs did the benchmark find"],
+      "priority": 5
+    },
+    {
+      "id": "exp-vllm-migration",
+      "title": "LLM serving and vLLM migration",
+      "text": "The benchmark's top recommendation became my next campaign: replacing a one-request-at-a-time model server with vLLM on staging, behind the same internal contract so nothing calling it had to change. I added strict validation of model configuration, GPU memory budgeting enforced before anything gets stopped, and a staged rollout that left other environments untouched. Result: 64 concurrent streams finished in 2.2 seconds with a p95 first token of 0.11 seconds on a short-prompt check, where the old server froze past 40. Live checks came back 59 pass and 0 fail, with 141 unit tests passing. An attempt to over-commit GPU memory was refused live with nothing changed, and adding a model or replica became a configuration change instead of a code change.",
+      "links": [],
+      "tags": ["vllm","migration","llm serving","model serving","inference","continuous batching","prefix caching","gpu memory","vram budgeting","staged rollout","streaming","sse","concurrency","64 concurrent streams","staging","genaius","experience"],
+      "aliases": ["how did he improve llm serving","did he migrate to vllm","does he have vllm experience","what did he do with vllm","the vllm migration"],
+      "priority": 5
+    },
+    {
+      "id": "exp-deepseek-v4",
+      "title": "DeepSeek V4 Flash bring-up",
+      "text": "I owned bringing up DeepSeek V4 Flash, a large mixture-of-experts model that needs several GPUs, using tensor and expert parallelism on vLLM. That meant extending the platform to manage multi-GPU replicas and building a 10-phase acceptance suite around the model, from host and checkpoint checks through correctness, long context, failure injection and integration. It scored 92.5 out of 93 across about 20,500 requests, with 463 unit tests passing. It recalled 48 of 48 planted facts in contexts up to about 260K tokens, and held facts and a system rule across a 30-turn conversation. This is validated on staging and isn't serving real traffic yet; those tests cover serving correctness and reliability, and a comparative answer-quality evaluation is still ahead.",
+      "links": [],
+      "tags": ["deepseek","deepseek v4 flash","mixture of experts","moe","tensor parallelism","expert parallelism","multi gpu","vllm","nccl","long context","acceptance testing","92.5/93","463 unit tests","staging","genaius","experience"],
+      "aliases": ["did he lead the deepseek deployment","what did he do with deepseek","has he deployed large models","multi gpu experience","what was the deepseek acceptance score"],
+      "priority": 5
+    },
+    {
+      "id": "exp-deepseek-v4-robustness",
+      "title": "How DeepSeek V4 Flash held up under load",
+      "text": "On performance, first token arrived in 0.17 seconds at 2K tokens of input and 2.4 seconds at 32K, with about 96 tokens per second per stream, and repeated long documents ran 22x faster through the prefix cache. On robustness, 100 simultaneous calls finished in 18.25 seconds, a 30-minute soak ran with zero restarts and no memory growth, and a deliberately killed GPU process recovered on its own in 88 seconds. Deploys dropped from an 8-minute model reload to 3.6 minutes with the model left running, and one ran during a load test with zero failed requests. I also reported the limits: I caught that my own soak client had silently dropped 22% of arrivals and corrected the published rate, and spreading a model across GPUs buys context and working memory rather than raw throughput.",
+      "links": [],
+      "tags": ["deepseek","load testing","soak test","failure injection","self healing","robustness","reliability","prefix cache","latency","deploy safety","honest reporting","staging","genaius","experience"],
+      "aliases": ["how did deepseek perform","how does he test reliability","has he done load testing","does he do failure testing","how did the model behave under load"],
+      "priority": 4
+    },
+    {
+      "id": "exp-deployment",
+      "title": "Deployment modernisation and deploy safety",
+      "text": "I audited and reworked the platform's deployment tooling: 100+ files, overlapping entry points and a lot of duplicated logic, restructured into one orchestrator with single-purpose scripts. The rework removes about 573 duplicate lines and redundant service restarts, keeps users signed in through routine deploys, and keeps each operation scoped to its own environment. I verified it with 32 offline tests against stubbed hosts that record every remote call, plus command-by-command parity: the same 123 commands in the same order before and after. That harness caught a regression 18 narrower tests had missed. It's now in validation ahead of rollout. For GPU workloads, deploys also skip an unchanged healthy model instead of reloading it, and every operator command writes a run log with secrets masked.",
+      "links": [],
+      "tags": ["deployment","devops","infrastructure","bash","ssh automation","refactoring","legacy code","573 lines","test harness","parity testing","deploy safety","audit logging","secret hygiene","docker","genaius","experience"],
+      "aliases": ["does he have devops experience","deployment work","how did he improve deployments","has he worked on infrastructure","what did he do on deployment"],
+      "priority": 4
+    },
+    {
+      "id": "exp-systems-audits",
+      "title": "Security and infrastructure audits",
+      "text": "A recurring part of my work is taking a core subsystem and mapping how it actually fails. I audited workspace file sync across disk, catalogue and object storage, producing 33 ranked issues and a 31-fix plan in six waves. I audited workflow orchestration and GPU scheduling, documenting 15 findings on failure paths and dispatch. I reviewed the platform's AI agent and documented 16 defects, and audited real-time streaming with 17 findings. Each audit traces the real code paths and ends in root causes, severity, a phased plan and clear decisions for leadership, written so a non-engineer can follow it.",
+      "links": [],
+      "tags": ["audit","security audit","infrastructure audit","distributed systems","reliability","failure analysis","root cause analysis","data consistency","scheduling","orchestration","technical writing","accountability","genaius","experience"],
+      "aliases": ["what audits has he done","has he audited distributed systems","security and infrastructure audits","how does he find bugs","can he debug large systems"],
+      "priority": 4
     },
     {
       "id": "exp-security-hardening",
       "title": "Security hardening on a production backend",
-      "text": "A major piece of my work. I audited a large Python backend systematically — tracing request paths end to end rather than spot-checking — then refactored file-path resolution and error handling to close filesystem-level vulnerabilities, and added validation at the gateway boundary so malformed input is rejected before it reaches business logic. Every fix shipped with regression tests: 80+ assertions on the path-handling changes alone. I also fixed a systemic issue where the gateway returned HTTP 200 for every error, which had been silently breaking monitoring, retries and CDN caching.",
+      "text": "A major piece of my work. I audited a Python platform of about 114,000 lines systematically, tracing request paths end to end rather than spot-checking, and verified each finding against the code before acting, documenting 14 defects by severity. From there I reworked file-path handling and error handling and added validation at the gateway boundary, so malformed input gets rejected before it reaches business logic, backed by 80+ regression assertions. I also fixed a systemic issue where the gateway returned HTTP 200 for every error, which had been silently breaking monitoring, retries and CDN caching. Security stayed part of later work too: my audits flag access-control and secret-handling risks, and new serving work was built with least privilege and masked secrets from the start.",
       "links": [],
-      "tags": ["security","hardening","cybersecurity","vulnerability","audit","code audit","input validation","regression testing","error handling","http status codes","monitoring","backend","python","genaius","experience"],
-      "aliases": ["his security work","what security has he done","hardening work"],
+      "tags": ["security","hardening","cybersecurity","vulnerability","audit","code audit","114000 lines","input validation","regression testing","error handling","http status codes","monitoring","least privilege","secret handling","backend","python","genaius","experience"],
+      "aliases": ["his security work","what security has he done","hardening work","how large a codebase has he audited","has he done a code audit"],
       "priority": 5
     },
     {
       "id": "exp-file-transfer",
-      "title": "File transfer pipeline overhaul",
-      "text": "The upload and download path had two failure modes: browser hangs on hundreds of files, memory spikes on large ones. I rebuilt it — backend uploads now stream to a temp file in fixed chunks with a size cap and single-pass integrity digest instead of buffering in memory, and the frontend got a bounded-concurrency queue with cancellation and batched cache writes. Results: a 300MB upload went from about 1,225MB of gateway memory to 2.6MB, a 470x reduction, and a 200-file operation went from 200 storage writes to one.",
+      "title": "File upload performance overhaul (470x memory reduction)",
+      "text": "The upload and download path had two failure modes: browser hangs on hundreds of files, memory spikes on large ones. After a design study covering the whole path, I rebuilt it. Backend uploads now stream to a temp file in fixed chunks with a size cap and a single-pass integrity digest instead of buffering in memory, and the frontend got a bounded-concurrency queue with cancellation, per-file error isolation and batched cache writes. Results: a 300MB upload went from about 1,225MB of gateway memory to 2.6MB, a 470x reduction, and a 200-file operation went from 200 storage writes to one and from 200 IDE re-renders to one.",
       "links": [],
       "tags": ["performance","optimisation","memory","streaming","file upload","file transfer","concurrency","caching","batching","async","470x","frontend","backend","genaius","experience","impact","metrics"],
-      "aliases": ["the 470x memory work","performance work","file upload work"],
+      "aliases": ["what is the 470x memory fix","the 470x memory work","performance work","file upload work","what is his biggest performance win","how did he reduce memory usage"],
       "priority": 5
     },
     {
       "id": "exp-hardware-benchmarking",
       "title": "Hardware benchmarking framework",
-      "text": "I designed and ran a benchmark comparing 15+ vision and text models across a laptop CPU, cloud T4 GPUs and server-class workstation GPUs, with platform detection, per-model batch sizing to avoid OOM, and caching so the CPU data path doesn't become what you're accidentally measuring. Documented speedups up to 325x CPU-to-GPU. The more useful finding was negative: that headline number only held under specific conditions, and realistic full-dataset workloads landed nearer 6-10x. I also caught a bug in my own memory tracking where peak values were cumulative rather than per-model.",
+      "text": "I built a Python framework of 2,400+ lines benchmarking 8 vision and 10 text models across a laptop CPU, cloud GPUs and a server-class workstation GPU, with platform detection, per-model batch sizing to avoid OOM, and caching so data loading doesn't become what you're accidentally measuring. CPU to GPU speedups ranged from 9x to 327x. The more useful finding was the caveat: between cloud and workstation GPUs the best case was 47x, but only under specific conditions, while realistic full-dataset runs landed at 6-10x, which data loading and Amdahl's law explain. I also caught a bug in my own memory tracking where peak values were cumulative rather than per-model.",
       "links": [],
-      "tags": ["benchmarking","hardware","gpu","cuda","t4","performance","speedup","amdahl","profiling","memory profiling","batch size","vision models","text models","methodology","negative result","325x","genaius","experience"],
-      "aliases": ["benchmarking work","gpu benchmarking","hardware comparison"],
+      "tags": ["benchmarking","hardware","gpu","cuda","performance","speedup","amdahl","profiling","memory profiling","batch size","vision models","text models","methodology","negative result","327x","genaius","experience"],
+      "aliases": ["benchmarking work","gpu benchmarking","hardware comparison","what was the result of the hardware benchmark","cpu vs gpu benchmark"],
+      "priority": 4
+    },
+    {
+      "id": "exp-video-generation",
+      "title": "My most interesting debugging story: image-to-video speedup and a silent GPU data bug",
+      "text": "I investigated why an image-to-video model (Wan2.2) ran far slower than expected and why its multi-GPU output came out broken. I stacked optimisations and measured each one: fewer steps, FP8 for a large drop in peak memory, and torch.compile for the real speedup. The broken output was the interesting part. I reproduced it with no model loaded and showed direct GPU-to-GPU tensor copies were silently corrupting data: 40 of 40 corrupt that way, 0 of 40 through host memory. Routing copies through the CPU fixed it. The final setup took generation from 398.7 seconds to about 115, roughly 3.5x, with correct video, and the platform's workflow now runs end to end. I also diagnosed thermal throttling and handed it to the hardware team with evidence.",
+      "links": [],
+      "tags": ["video generation","image to video","wan2.2","diffusion","diffusers","torch.compile","fp8","multi gpu","data corruption","hardware debugging","thermal throttling","3.5x","performance","root cause analysis","genaius","experience"],
+      "aliases": ["what was his hardest debugging problem","hardest bug he has debugged","video generation optimisation","the 3.5x speedup","his most interesting debugging story","how did he speed up video generation"],
+      "priority": 4
+    },
+    {
+      "id": "exp-webrtc",
+      "title": "Real-time streaming and WebRTC design",
+      "text": "I audited a migration of browser streaming from chunked HTTP to WebRTC data channels, producing 17 findings and an eight-wave plan. The assumption was that certificates and domains were the blocker. I traced the real cause to network reachability and the lack of a relay path, which corrected that assumption and the cost attached to it. I designed a TURN relay approach with coturn and short-lived, per-session credentials that avoids opening new ports and keeps static credentials away from browsers. The audit also reset latency expectations: the stream carries fixed-size chunks rather than continuous media, so WebRTC alone can't go below that floor, and going lower needs real media tracks.",
+      "links": [],
+      "tags": ["webrtc","turn","stun","ice","dtls","coturn","real time","streaming","networking","root cause analysis","ephemeral credentials","audit","design","genaius","experience"],
+      "aliases": ["does he know webrtc","webrtc experience","has he worked on real time streaming","what did he do with webrtc"],
+      "priority": 3
+    },
+    {
+      "id": "exp-engine-consolidation",
+      "title": "Resolving a split-brain execution engine",
+      "text": "I found that the AI execution engine existed in two diverged copies: one never ran because every deploy overwrote it, and the running one never reported resource usage. I compared the trees, ported the one useful piece from the phantom copy, consolidated to a single source of truth, made the deploy self-healing around it, and added a 29-assertion regression suite. Engineers now have one place to change, and GPU and RAM usage records that had always been empty started flowing again.",
+      "links": [],
+      "tags": ["debugging","code consolidation","refactoring","source of truth","observability","usage tracking","regression testing","reliability","genaius","experience"],
+      "aliases": ["an example of him fixing a messy codebase","legacy code cleanup","technical debt work"],
+      "priority": 3
+    },
+    {
+      "id": "exp-agent-design",
+      "title": "AI agent design",
+      "text": "I reviewed the platform's existing AI agent and wrote the plan and requirements for one agent with two modes: coding help in the IDE and workflow building on the graph, running on a self-hosted model rather than paid APIs. The core design rule is that the model decides while our code checks and builds. The model writes a compact plan about 40x smaller than a full workflow file, and a server-side validator enforces the real type rules. Evaluation comes first, with a gold set of templates, real multi-step workflows and deliberately impossible requests, targeting at least 95% valid plans and 90% node recall. Implementation is in progress and gets judged against that evaluation.",
+      "links": [],
+      "tags": ["agents","ai agent","agent architecture","tool calling","typed graph","validation","evaluation","prompt injection","requirements","self hosted","in progress","genaius","experience"],
+      "aliases": ["has he built ai agents","agent experience","how does he design agents","what is his approach to llm agents"],
+      "priority": 4
+    },
+    {
+      "id": "exp-ownership-docs",
+      "title": "Quality and documentation ownership",
+      "text": "Two responsibilities that run under everything else. I own the alpha testers' regression project: per-model LLM test scripts, fine-tuning and Python environment checks, workflow exports, vector DB test files and a manual QA checklist, run after every frontend or backend push. And I write a lot: public workflow documentation in a fixed 10-section format released under Apache-2.0, an internal node specification so new nodes follow one convention, and benchmark, migration and audit reports for leadership. Every major campaign ends in a report a non-engineer can read, with methods, caveats and ranked recommendations.",
+      "links": [],
+      "tags": ["regression testing","qa","quality","alpha testing","ownership","accountability","documentation","technical writing","reports","leadership communication","apache 2.0","genaius","experience"],
+      "aliases": ["does he write documentation","who owns testing","the alpha regression suite","can he communicate with leadership","his technical writing"],
+      "priority": 4
+    },
+    {
+      "id": "exp-ai-assisted",
+      "title": "How I use AI on engineering work",
+      "text": "Much of my recent infrastructure implementation was done with Claude Code making code changes under my direction. I own the scoping, technical decisions, deploys, verification and final reports, and I expect to explain any detail of the work in an interview. In practice, that shifts my effort toward defining the problem, designing the tests that prove a change works, and checking results against real measurements instead of trusting the output.",
+      "links": [],
+      "tags": ["ai assisted engineering","claude code","ai coding tools","ownership","verification","working practice","genaius","experience"],
+      "aliases": ["does he use ai to code","did he write the code himself","does he use claude code at work","how much of his work is ai generated"],
       "priority": 4
     },
     {
       "id": "exp-vision-ensemble",
-      "title": "Medical image classification ensemble",
-      "text": "A multi-modal skin lesion classifier combining dermoscopic images with patient metadata. Half the job was data engineering: 134,685 raw images across nine ISIC collections, about 50% duplicates from collections repackaging each other, deduplicated down to 39,231 clean images, with splits grouped by lesion ID rather than image to prevent leakage. I trained three diverse backbones with PyTorch DDP and mixed precision, then stacked them with a logistic-regression meta-learner. The ensemble hit 84.04% accuracy, beating the best single model at 82.69% and a fine-tuned 400M-parameter medical foundation model at 81.23%, while training 4.5x faster.",
+      "title": "Medical image classification ensemble (SkinSense)",
+      "text": "A multi-modal skin lesion classifier combining dermoscopic images with patient metadata. Half the job was data engineering: 134,685 raw images across nine ISIC collections, about 50% duplicates from collections repackaging each other, filtered down to 39,231 clean images, with splits grouped by lesion ID to prevent leakage. I trained three diverse backbones with PyTorch DDP and mixed precision, then stacked them with a logistic-regression meta-learner. The ensemble hit 84.04% accuracy, 0.794 macro F1 and 0.956 macro AUC, beating the best single model at 82.69% and a fine-tuned 400M-parameter medical foundation model at 81.23%, while training 4.5x faster. That margin might shrink with more tuning of the foundation model.",
       "links": [],
-      "tags": ["computer vision","image classification","medical imaging","skin lesion","isic","ensemble","stacking","multi-modal","efficientnet","convnext","swin","foundation model","ddp","distributed training","data leakage","deduplication","data engineering","pytorch","84%","genaius","experience"],
-      "aliases": ["skin lesion project","medical imaging work","the 84% ensemble"],
+      "tags": ["computer vision","image classification","medical imaging","skin lesion","skinsense","isic","ensemble","stacking","multi-modal","efficientnet","convnext","swin","foundation model","ddp","distributed training","data leakage","deduplication","data engineering","pytorch","84%","genaius","experience"],
+      "aliases": ["skin lesion project","medical imaging work","the 84% ensemble","what is skinsense"],
       "priority": 4
     },
     {
       "id": "exp-rag-backend",
       "title": "RAG and vector database backend",
-      "text": "I built an end-to-end RAG backend: document ingestion, embedding, vector indexing and low-latency semantic search, offline-first with locally cached models. The parts that took thought: a parser layer across PDF, DOCX, XLSX, CSV and Markdown where tables convert to markdown format because embedding models handle those far better than raw CSV; token-aware chunking using each model's own tokenizer rather than a fixed character count; and automatic query and passage prefix handling, since some models expect asymmetric prefixes and quietly underperform without them. Benchmarked five embedding models — the best scored 0.93 similarity on technical documents against 0.67 for the weakest.",
+      "text": "I built an end-to-end RAG backend: document ingestion, embedding, vector indexing and low-latency semantic search, offline-first with locally cached models. The parts that took thought: a parser layer across PDF, DOCX, XLSX, CSV and Markdown where tables convert to markdown format because embedding models handle those far better than raw CSV; token-aware chunking using each model's own tokenizer rather than a fixed character count; and automatic query and passage prefix handling, since some models expect asymmetric prefixes and quietly underperform without them. I compared five embedding models; in a directional test on one technical document, the top similarity ranged from 0.93 down to 0.67, which showed the default was worth choosing carefully.",
       "links": [],
       "tags": ["rag","retrieval augmented generation","vector database","embeddings","semantic search","chunking","hnsw","document parsing","pdf","docx","offline first","sentence-transformers","benchmarking","0.93","internship","genaius","experience"],
       "aliases": ["his rag work","vector database work","rag backend"],
@@ -92,7 +218,7 @@
     {
       "id": "exp-backend-architecture",
       "title": "Microservices, gateway and access control",
-      "text": "I architected Dockerized microservices with FastAPI and role-based access control, designed for independent scaling with consistent error handling. The request path runs through a layered pipeline: middleware validates shape, content type and payload size before anything reaches business logic; session auth attaches user context; then hierarchical access enrichment resolves organisation, project and resource permissions with early exits so requests that don't need a database lookup don't pay for one. Every request carries an ID propagated through all logs, so a production issue can be traced end to end.",
+      "text": "I worked on Dockerized microservices with FastAPI and role-based access control, designed for independent scaling with consistent error handling. The request path runs through a layered pipeline: middleware validates shape, content type and payload size before anything reaches business logic; session auth attaches user context; then hierarchical access enrichment resolves organisation, project and resource permissions with early exits so requests that don't need a database lookup don't pay for one. Every request carries an ID propagated through all logs, so a production issue can be traced end to end.",
       "links": [],
       "tags": ["microservices","architecture","system design","backend","fastapi","docker","rbac","access control","permissions","middleware","gateway","api design","authentication","distributed tracing","logging","clean architecture","internship","genaius","experience"],
       "aliases": ["backend architecture work","microservices experience","api gateway"],
@@ -101,16 +227,34 @@
     {
       "id": "exp-workflow-platform",
       "title": "Node-based workflow platform",
-      "text": "The platform lets users compose AI workflows as graphs of nodes — a visual editor backed by Python functions, each node a pure function with explicit validated inputs and outputs. I built domain workflows across several verticals, then led the migration from bespoke single-purpose nodes to a reusable generic system where workflows are rebuilt from configurable retrieval and LLM nodes. That cut new workflow development time by about half while making the platform accessible to non-developers. I also wrote the internal node specification so the next person doesn't reverse-engineer conventions from existing code.",
+      "text": "The platform lets users compose AI workflows as graphs of nodes — a visual editor backed by Python functions, each node a pure function with explicit validated inputs and outputs. I built domain workflows across several verticals, then led the migration from bespoke single-purpose nodes to a reusable generic system where workflows are rebuilt from configurable retrieval and LLM nodes. That made new workflows much quicker to build and put them within reach of non-developers. I also wrote the internal node specification so the next person doesn't reverse-engineer conventions from existing code.",
       "links": [],
-      "tags": ["workflow","node based","visual editor","low code","no code","agent workflows","platform","generic nodes","refactoring","migration","developer experience","documentation","specification","modularity","python","genaius","experience","50%"],
+      "tags": ["workflow","node based","visual editor","low code","no code","agent workflows","platform","generic nodes","refactoring","migration","developer experience","documentation","specification","modularity","python","genaius","experience"],
       "aliases": ["the workflow platform","node system","generic nodes migration"],
       "priority": 4
     },
     {
+      "id": "exp-domain-workflows",
+      "title": "Domain workflows I've built and documented",
+      "text": "I built RAG and agent workflows as graphs of typed Python nodes, each shipped with an export and public documentation. Finance Helper analyses bank annual reports with 12 analysis types, each using its own retrieval strategy. Legal Helper supports matrimonial cases using two vector databases. Card Recommendation shortlists and ranks from a catalogue of 80+ credit cards. Credit Health Report produces a score from an 11-component scorecard. Health Insurance and Term Insurance match users to policies, built on 36 and 39 source documents. SkinSense pairs my classifier with RAG advice, and Assignment Generator turns a topic into an assignment or poster. Where numbers matter, deterministic scoring runs before the LLM, and model output gets validated rather than trusted.",
+      "links": [],
+      "tags": ["workflows","domain workflows","finance helper","legal helper","card recommendation","credit health report","health insurance","term insurance","skinsense","assignment generator","rag","prompt engineering","structured output","ocr","fintech","legal tech","genaius","experience"],
+      "aliases": ["what workflows has he built","finance helper workflow","legal helper workflow","domain specific ai tools he built"],
+      "priority": 4
+    },
+    {
+      "id": "exp-node-library",
+      "title": "Node library work",
+      "text": "Alongside the workflows, I work on the node library users build from. That includes streaming text generation nodes for each model family (Llama, Mistral, Qwen, DeepSeek, Falcon, Gemma and Phi), with single-prompt and batch variants merged into one node per family; web search, crawl and extract nodes that no longer depend on an LLM; nodes that let the roughly 30 providers in the platform's credential store be used and tested; and public text-to-speech and speech recognition nodes.",
+      "links": [],
+      "tags": ["node library","api design","streaming","text generation","web search","tavily","integrations","tts","asr","whisper","reusable components","genaius","experience"],
+      "aliases": ["what nodes has he built","node library work","which models has he integrated"],
+      "priority": 3
+    },
+    {
       "id": "exp-multimodal",
       "title": "Multimodal model integration on GPUs",
-      "text": "A good chunk of my recent work: getting vision-language, speech recognition, text-to-speech and image-to-video models running and served on server GPUs, each exposed as a workflow node so users can chain them. Recent examples include an image-to-video pipeline working end to end, audio-driven lip-sync for talking avatars, and a conversational avatar flow where speech is transcribed, translated, re-synthesised and spoken back by a prepared avatar. This is where GPU work gets concrete — VRAM budgeting, quantisation choices, and chasing down why a model that should be fast isn't.",
+      "text": "A good chunk of my work: getting vision-language, speech recognition, text-to-speech and image-to-video models running and served on server GPUs, each exposed as a workflow node so users can chain them. The image-to-video pipeline now works end to end. In progress are audio-driven lip-sync for talking avatars and a conversational avatar flow where speech is transcribed, translated, re-synthesised and spoken back by a prepared avatar. This is where GPU work gets concrete — VRAM budgeting, quantisation choices, and chasing down why a model that should be fast isn't.",
       "links": [],
       "tags": ["multimodal","vision","vlm","asr","speech recognition","whisper","tts","text to speech","video generation","image to video","diffusion","avatar","lip sync","gpu","vram","quantisation","inference","serving","genaius","experience","current work"],
       "aliases": ["multimodal work","video generation work","gpu work at genaius"],
@@ -119,7 +263,7 @@
     {
       "id": "exp-internship",
       "title": "Python Developer Intern (Jan – Jun 2026)",
-      "text": "My six-month internship, which converted to full-time. Four main things: the static analysis plus LLM engine for OWASP vulnerability detection, the end-to-end RAG backend, production workflows across multiple domains with documentation, and Dockerized microservices with role-based access control. It overlapped with my final MCA semester and placement coordinator duties, which made for a dense six months. What made it work was a small startup giving me production ownership early — the code went live, which is the fastest way to learn what matters.",
+      "text": "My six-month internship, which converted to full-time. The main threads included the static analysis plus LLM engine for OWASP vulnerability detection, the end-to-end RAG backend, production workflows across multiple domains with documentation, and Dockerized microservices with role-based access control. It overlapped with my final MCA semester and placement coordinator duties, which made for a dense six months. What made it work was a small startup giving me production ownership early — the code went live, which is the fastest way to learn what matters.",
       "links": [],
       "tags": ["internship","intern","python developer intern","2026","genaius","six months","ppo","pre placement offer","conversion","owasp","rag","microservices","early career","experience"],
       "aliases": ["his internship","where did he intern","internship experience"],
@@ -128,7 +272,7 @@
     {
       "id": "exp-nontech",
       "title": "What the job taught me beyond code",
-      "text": "Writing for an audience — internal specs someone else has to act on, which is different from writing for yourself. Async communication: remote work means most collaboration happens in writing, so I've learned to anticipate the questions rather than require a follow-up. Reading a codebase before touching it, which the security audit forced on me. And the harder one: shipping something imperfect because users are waiting, which is a real adjustment coming from personal projects with no deadline.",
+      "text": "Writing for an audience — internal specs someone else has to act on, and reports a non-engineer can use to make a decision, which is different from writing for yourself. Async communication: remote work means most collaboration happens in writing, so I've learned to anticipate the questions rather than require a follow-up. Reading a codebase before touching it, which the security audit forced on me. And the harder one: shipping something imperfect because users are waiting, which is a real adjustment coming from personal projects with no deadline.",
       "links": [],
       "tags": ["soft skills","non technical","communication","writing","async","remote work","shipping","documentation","learned","growth"],
       "aliases": ["soft skills","what has work taught him","non technical skills"],

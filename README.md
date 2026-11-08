@@ -8,7 +8,7 @@ AStarBot answers visitors' questions about Avrodeep Pal (education, work, projec
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)
 ![Pinecone](https://img.shields.io/badge/vectors-Pinecone-6f42c1)
 ![Groq](https://img.shields.io/badge/LLM-Groq-f55036)
-![Tests](https://img.shields.io/badge/tests-163%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-168%20passing-brightgreen)
 ![Version](https://img.shields.io/badge/version-2.4.1-informational)
 
 > Technical reference (snippets, configuration, test suite, Makefile targets, directory layout, deployment details): **[APPENDIX.md](APPENDIX.md)**.
@@ -117,7 +117,7 @@ curl -s localhost:8000/chat -H 'Content-Type: application/json' \
   -d '{"question": "What projects has he built?"}'
 ```
 
-Requests are strictly validated (question ≤ 500 characters, ≤ 20 history messages), and every response carries an `X-Request-Id` header. Schemas and the client memory contract are documented in the [appendix](APPENDIX.md#5-api-reference).
+Requests are strictly validated (question ≤ 500 characters, ≤ 20 history messages), paid endpoints are rate-limited per IP, and every response carries an `X-Request-Id` header. Schemas and the client memory contract are documented in the [appendix](APPENDIX.md#5-api-reference).
 
 ---
 
@@ -128,7 +128,7 @@ AStarBot/
 ├── main.py            Uvicorn launcher (supervised single worker)
 ├── rag/               Core pipeline: config, guardrails, prompt, embedder,
 │                      retriever, LLM chain, memory, orchestrator
-├── interfaces/        FastAPI app, Streamlit client, CLI, shared window policy
+├── interfaces/        FastAPI app, Streamlit client, CLI, rate limiting, window policy
 ├── scripts/           Index rebuild, score calibration, embedder parity check
 ├── data/              Knowledge base, one JSON file per topic
 ├── tests/             Offline unit and API tests
@@ -156,7 +156,7 @@ Step-by-step settings are in the [appendix](APPENDIX.md#9-deployment).
 The suite runs fully offline. Pinecone, Groq, Cloudflare and the embedding model are all stubbed.
 
 ```bash
-make test     # 163 tests
+make test     # 168 tests
 make lint     # ruff
 ```
 

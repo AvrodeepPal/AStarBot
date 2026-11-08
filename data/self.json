@@ -3,14 +3,14 @@
     "source": "self",
     "description": "Identity, education, location, current status and career decisions.",
     "owner": "Avrodeep Pal",
-    "last_updated": "2026-10-26",
-    "version": 6
+    "last_updated": "2026-11-08",
+    "version": 7
   },
   "entries": [
     {
       "id": "self-intro",
       "title": "Introduction",
-      "text": "I'm Avrodeep — a backend engineer who ended up deep in AI, based in Barrackpore near Kolkata. By day I'm an SDE at GenAIus Technology, building the infrastructure behind an AI platform: RAG pipelines, agent workflows, model serving, and the security work that keeps it standing. By night I'm usually reading about reasoning models, or watching anime. On paper: MCA from Jadavpur University, B.Sc. Computer Science from Barrackpore Rastraguru Surendranath College, where I ranked 1st across WBSU. The one-line version: backend engineering meets applied ML, with cybersecurity running through both.",
+      "text": "I'm Avrodeep — a backend engineer who ended up deep in AI, based in Barrackpore near Kolkata. By day I'm an SDE at GenAIus Technology, building the infrastructure behind an AI platform: LLM serving on GPUs, RAG pipelines, agent workflows, and the security and reliability work that keeps it standing. By night I'm usually reading about reasoning models, or watching anime. On paper: MCA from Jadavpur University, B.Sc. Computer Science from Barrackpore Rastraguru Surendranath College, where I ranked 1st across WBSU. The one-line version: backend engineering meets applied ML, with cybersecurity running through both.",
       "links": ["https://avrodeeppal-portfolio.vercel.app", "https://github.com/AvrodeepPal", "https://linkedin.com/in/AvrodeepPal"],
       "tags": ["introduction","intro","about","about me","who is avrodeep","bio","summary","overview","hello","hi","background","ai systems engineer","role","title"],
       "aliases": ["who is avrodeep","introduce yourself","tell me about yourself","what does he do","introduce avrodeep","tell me about him","who is he"],
@@ -19,22 +19,22 @@
     {
       "id": "self-now",
       "title": "What I'm doing now",
-      "text": "As of September 2026 my main thing is my job at GenAIus: backend infrastructure and multimodal model integration. On the side, an independent research project on reasoning models, and GATE 2028 preparation for an M.Tech in the background. I'm not open to other work opportunities right now and I don't do freelance.",
+      "text": "My main thing is my job at GenAIus: LLM serving and GPU infrastructure, security and reliability audits, multimodal model integration and the workflow platform. On the side, an independent research project on reasoning models, and GATE 2028 preparation for an M.Tech in the background. I'm not open to other work opportunities right now and I don't do freelance.",
       "links": ["https://github.com/AvrodeepPal"],
       "tags": ["now","current","currently","what are you working on","status","latest","2026","gate 2028","availability","focus"],
       "aliases": ["what is he doing now","current status","what's he up to","is he available"],
       "priority": 5,
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-11-08"
     },
     {
       "id": "self-now-research",
       "title": "My research side project",
-      "text": "I'm measuring whether reinforcement learning post-training makes test-time search less useful in small language models. If RL sharpens what a model could already find rather than teaching it something new, then best-of-N and tree search should buy less on top of an RL-tuned model than on the base one. Running on free Kaggle dual-T4 GPUs, using procedurally generated puzzles so the task stays contamination-free.",
+      "text": "I'm setting out to measure whether reinforcement learning post-training makes test-time search less useful in small language models. If RL sharpens what a model could already find rather than teaching it something new, then best-of-N and tree search should buy less on top of an RL-tuned model than on the base one. It's early: the design is set, on free Kaggle dual-T4 GPUs with procedurally generated puzzles so the task stays contamination-free, and the first experiment picks the smallest model with room to improve.",
       "links": ["https://github.com/AvrodeepPal/ReasoningPractice"],
       "tags": ["research","side project","reasoning","grpo","rl","test time compute","search","pass@k","kaggle","t4","gpu","in progress"],
       "aliases": ["what research is he doing","his research project","current research"],
       "priority": 5,
-      "last_verified": "2026-09-21"
+      "last_verified": "2026-11-08"
     },
     {
       "id": "self-gate",
@@ -103,18 +103,27 @@
     {
       "id": "self-how-i-work",
       "title": "How I work",
-      "text": "My best hours are 11 PM to 3 AM, with black tea and anime soundtracks. I work on Linux. My instinct on a new problem is to build the measurement rig before the thing itself — most of my projects are evaluation harnesses wearing a project's clothes. I'd rather ship an honest negative result than a flattering one I can't defend, and I document anything that broke in an interesting way.",
+      "text": "My best hours are 11 PM to 3 AM, with black tea and anime soundtracks. I work on Linux. My instinct on a new problem is to build the measurement rig before the thing itself — most of my projects are evaluation harnesses wearing a project's clothes. I'd rather ship an honest negative result than a flattering one I can't defend, and I document anything that broke in an interesting way, including mistakes I find in my own measurements.",
       "links": [],
       "tags": ["how i work","working style","habits","midnight coder","night owl","linux","tea","music","approach","methodology","measurement","documentation","personality"],
       "aliases": ["how does he work","his working style","work habits"],
       "priority": 4
     },
     {
+      "id": "self-track-record",
+      "title": "What I've taken on",
+      "text": "Within my first year in industry I went from intern to owning work on the LLM serving stack, multi-GPU model bring-up, deployment tooling and audits of a platform of about 114,000 lines, while also keeping the alpha regression suite running and writing the reports leadership reads. I took on the internship alongside my final MCA semester and placement coordination for my batch, and that semester was my best: a 10.00 SGPA, with a pre-placement offer at the end of the internship. Earlier, I ranked 1st in Computer Science across WBSU and 2nd in WB-JECA 2024. If you want the evidence behind any of this, ask about a specific piece of work and I'll give you the numbers and the conditions they hold under.",
+      "links": [],
+      "tags": ["strengths","capabilities","work ethic","responsibility","accountability","ownership","track record","achievements","why hire","qualities","overview"],
+      "aliases": ["is he hardworking","can he handle big responsibilities","what are his strengths","why should someone hire him","what kind of engineer is he","is he reliable"],
+      "priority": 5
+    },
+    {
       "id": "self-career-decisions",
       "title": "Choices I've made and why",
-      "text": "I chose MCA over an M.Sc. for employability and engineering-faculty exposure. When two offers landed I took the remote startup role over a larger company's information-security position that needed relocation about 2000 km from home — partly family proximity, partly because a small team means touching the whole stack, which is what happened. GATE 2024 and 2025 I qualified as practice runs; 2026 I skipped deliberately for industry experience. For higher studies I'm going M.Tech first rather than straight to a PhD abroad, so the application has a research thesis and faculty recommendations behind it.",
+      "text": "I chose MCA over an M.Sc. for employability and engineering-faculty exposure. I picked a remote role at a small startup partly to stay close to family and partly because a small team means touching the whole stack, which is what happened: I've gone from workflows to LLM serving, deployment and audits. GATE 2024 and 2025 I qualified as practice runs; 2026 I skipped deliberately for industry experience. For higher studies I'm going M.Tech first rather than straight to a PhD abroad, so the application has a research thesis and faculty recommendations behind it.",
       "links": [],
-      "tags": ["career","decisions","choices","why","mca vs msc","job offers","remote","relocation","gate","planning","reasoning"],
+      "tags": ["career","decisions","choices","why","mca vs msc","remote","startup","gate","planning","reasoning"],
       "aliases": ["why did he choose","his career decisions","why genaius"],
       "priority": 3
     },
