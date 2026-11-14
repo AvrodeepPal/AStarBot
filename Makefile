@@ -1,4 +1,4 @@
-.PHONY: install install-local dev api ui cli embed embed-dry calibrate check-embed test lint \
+.PHONY: install install-local dev api ui cli embed embed-dry sync-site calibrate check-embed test lint \
 	docker-build docker-build-local docker-run
 
 PYTHON ?= python
@@ -31,6 +31,11 @@ embed:
 
 embed-dry:
 	$(PYTHON) -m scripts.embed --dry-run
+
+# Mirror the portfolio's Skills grid and sections into data/site.json, then `make embed`.
+PORTFOLIO ?= ../portfolio
+sync-site:
+	$(PYTHON) -m scripts.sync_site --portfolio $(PORTFOLIO)
 
 calibrate:
 	$(PYTHON) -m scripts.calibrate

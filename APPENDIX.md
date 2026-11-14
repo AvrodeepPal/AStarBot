@@ -2,7 +2,7 @@
 
 This is the reference companion to the [README](README.md). It covers the platforms AStarBot runs on, the repository layout, every Make target and environment variable, the API contract, notable code paths, the test suite, and deployment.
 
-App version `2.4.1` · Prompt version `v2.4.0` · Python ≥ 3.11
+App version `2.4.1` · Prompt version `v2.5.0` · Python ≥ 3.11
 
 ---
 
@@ -115,6 +115,7 @@ Dependency direction runs one way: `interfaces/` → `rag/engine.py` → the oth
 | `cli` | `python -m interfaces.cli` | Terminal chat with `/debug`, `/summary`, `/clear` |
 | `embed` | `python -m scripts.embed` | Rebuild the Pinecone index |
 | `embed-dry` | `python -m scripts.embed --dry-run` | Parse and embed locally without touching Pinecone |
+| `sync-site` | `python -m scripts.sync_site` | Regenerate `data/site.json` from the portfolio's Skills grid and sections (`PORTFOLIO=../portfolio`) |
 | `calibrate` | `python -m scripts.calibrate` | Check whether `MIN_RETRIEVAL_SCORE` can separate topics |
 | `check-embed` | `python -m scripts.check_embedder` | Cloudflare vs local vectors (cosine ≥ 0.999) |
 | `test` | `pytest -v` | Full offline suite |
